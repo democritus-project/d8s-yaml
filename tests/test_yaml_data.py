@@ -1,6 +1,7 @@
 import os
 
 import pytest
+import yaml
 from d8s_file_system import directory_create, directory_delete, file_write
 
 from d8s_yaml import is_yaml, yaml_clean, yaml_files, yaml_read, yaml_sort, yaml_write
@@ -87,6 +88,13 @@ b:
     result = yaml_read(s)
     print(result)
     assert result == {"a": "Easy!", "b": {"c": 2, "d": [3, 4]}}
+
+
+def test_yaml_read_does_not_construct_python_objects():
+    payload = "!!python/object/apply:os.getcwd []"
+    with pytest.raises(yaml.YAMLError):
+        yaml_read(payload)
+    assert not is_yaml(payload)
 
 
 def test_yaml_write_1():

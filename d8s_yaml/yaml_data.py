@@ -24,7 +24,7 @@ def yaml_files(path, *, include_yml_extensions: bool = False):
 def yaml_read(yaml_data: str):
     import yaml
 
-    parsed_yaml_data = yaml.load(yaml_data, Loader=yaml.Loader)
+    parsed_yaml_data = yaml.safe_load(yaml_data)
     return parsed_yaml_data
 
 
